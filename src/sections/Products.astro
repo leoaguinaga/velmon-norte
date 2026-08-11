@@ -3,10 +3,13 @@ import { Image } from "astro:assets";
 import VelaMedianaAlt from "../../public/velas/mediana.png";
 import VelaGrandeAlt from "../../public/velas/grande.png";
 import VelaEspecialAlt from "../../public/velas/especial.png";
+import CajaEspecial from "../../public/cajas/especial.png";
+import CajaGrande from "../../public/cajas/grande.png";
+import CajaMediana from "../../public/cajas/mediana.png";
 
 const products = [
     {
-        candle: VelaEspecialAlt,
+        images: [VelaEspecialAlt, CajaEspecial],
         typeLabel: "Especial",
         cantidad: "10 unidades por paquete",
         empaque: "15,3 cm x 10,1 cm",
@@ -15,7 +18,7 @@ const products = [
         blobColor: "bg-purple-300/25",
     },
     {
-        candle: VelaGrandeAlt,
+        images: [VelaGrandeAlt, CajaGrande],
         typeLabel: "Grande",
         cantidad: "10 unidades por paquete",
         empaque: "15 cm x 9 cm",
@@ -24,7 +27,7 @@ const products = [
         blobColor: "bg-blue-300/25",
     },
     {
-        candle: VelaMedianaAlt,
+        images: [VelaMedianaAlt, CajaMediana],
         typeLabel: "Mediana",
         cantidad: "10 unidades por paquete",
         empaque: "14 cm x 7,5 cm",
@@ -55,12 +58,81 @@ const products = [
                     data-animate-delay={index * 0.05}
                     class="flex w-[80%] shrink-0 snap-center flex-col border border-black/30"
                 >
-                    <div class="flex min-h-70 w-full items-center justify-center">
-                        <Image
-                            src={product.candle}
-                            alt=""
-                            class="object-contain"
-                        />
+                    <div
+                        data-slider
+                        class="relative flex min-h-70 w-full items-center justify-center overflow-hidden"
+                    >
+                        <div
+                            data-track
+                            class="flex h-full w-full transition-transform duration-300 ease-out"
+                        >
+                            {product.images.map((img) => (
+                                <div class="flex h-full w-full shrink-0 items-center justify-center">
+                                    <Image
+                                        src={img}
+                                        alt=""
+                                        class="object-contain"
+                                    />
+                                </div>
+                            ))}
+                        </div>
+                        <button
+                            type="button"
+                            data-prev
+                            aria-label="Anterior"
+                            class="absolute left-1 top-1/2 z-10 flex h-7 w-7 -translate-y-1/2 items-center justify-center rounded-full bg-white/70 text-primary shadow"
+                        >
+                            <svg
+                                viewBox="0 0 24 24"
+                                fill="none"
+                                class="h-4 w-4"
+                            >
+                                <path
+                                    d="M15 18l-6-6 6-6"
+                                    stroke="currentColor"
+                                    stroke-width="2"
+                                    stroke-linecap="round"
+                                    stroke-linejoin="round"
+                                />
+                            </svg>
+                        </button>
+                        <button
+                            type="button"
+                            data-next
+                            aria-label="Siguiente"
+                            class="absolute right-1 top-1/2 z-10 flex h-7 w-7 -translate-y-1/2 items-center justify-center rounded-full bg-white/70 text-primary shadow"
+                        >
+                            <svg
+                                viewBox="0 0 24 24"
+                                fill="none"
+                                class="h-4 w-4"
+                            >
+                                <path
+                                    d="M9 6l6 6-6 6"
+                                    stroke="currentColor"
+                                    stroke-width="2"
+                                    stroke-linecap="round"
+                                    stroke-linejoin="round"
+                                />
+                            </svg>
+                        </button>
+                        <div
+                            role="tablist"
+                            aria-label="Imágenes del producto"
+                            class="absolute bottom-2 left-1/2 z-10 flex -translate-x-1/2 gap-2"
+                        >
+                            {product.images.map((_, i) => (
+                                <button
+                                    type="button"
+                                    data-dot
+                                    data-index={i}
+                                    role="tab"
+                                    aria-selected={i === 0 ? "true" : "false"}
+                                    aria-label={`Ver imagen ${i + 1} de ${product.images.length}`}
+                                    class={`h-2.5 w-2.5 rounded-full transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary ${i === 0 ? "bg-primary" : "bg-primary/25"}`}
+                                />
+                            ))}
+                        </div>
                     </div>
                     <div class="w-full p-4">
                         <ul>
@@ -96,16 +168,85 @@ const products = [
                     data-animate-delay={index * 0.05}
                     class="flex w-full flex-col border border-black/30"
                 >
-                    <div class="flex h-95 w-full items-center justify-end bg-background relative overflow-hidden group">
-                        <Image
-                            src={product.candle}
-                            alt=""
-                            class="object-contain transition-transform duration-300 scale-90 group-hover:scale-95 z-2"
-                        />
+                    <div
+                        data-slider
+                        class="flex h-95 w-full items-center justify-end bg-background relative overflow-hidden group"
+                    >
                         <div
                             class={`absolute -top-16 -left-16 z-0 h-[120%] w-2/3 rotate-12 ${product.blobColor} rounded-[90px] transition-transform duration-500 ease-out group-hover:rotate-[20deg]`}
                         />
+                        <div
+                            data-track
+                            class="flex h-full w-full transition-transform duration-300 ease-out"
+                        >
+                            {product.images.map((img) => (
+                                <div class="flex h-full w-full shrink-0 items-center justify-end">
+                                    <Image
+                                        src={img}
+                                        alt=""
+                                        class="object-contain transition-transform duration-300 scale-90 group-hover:scale-95 z-2"
+                                    />
+                                </div>
+                            ))}
+                        </div>
                         <div class="absolute bottom-6 left-1/2 z-2 h-3 w-2/5 -translate-x-1/2 rounded-full bg-black/20 blur-md md:bottom-8 md:h-4" />
+                        <button
+                            type="button"
+                            data-prev
+                            aria-label="Anterior"
+                            class="absolute left-2 top-1/2 z-10 flex h-8 w-8 -translate-y-1/2 items-center justify-center rounded-full bg-white/70 text-primary opacity-0 shadow transition-opacity duration-200 group-hover:opacity-100"
+                        >
+                            <svg
+                                viewBox="0 0 24 24"
+                                fill="none"
+                                class="h-4 w-4"
+                            >
+                                <path
+                                    d="M15 18l-6-6 6-6"
+                                    stroke="currentColor"
+                                    stroke-width="2"
+                                    stroke-linecap="round"
+                                    stroke-linejoin="round"
+                                />
+                            </svg>
+                        </button>
+                        <button
+                            type="button"
+                            data-next
+                            aria-label="Siguiente"
+                            class="absolute right-2 top-1/2 z-10 flex h-8 w-8 -translate-y-1/2 items-center justify-center rounded-full bg-white/70 text-primary opacity-0 shadow transition-opacity duration-200 group-hover:opacity-100"
+                        >
+                            <svg
+                                viewBox="0 0 24 24"
+                                fill="none"
+                                class="h-4 w-4"
+                            >
+                                <path
+                                    d="M9 6l6 6-6 6"
+                                    stroke="currentColor"
+                                    stroke-width="2"
+                                    stroke-linecap="round"
+                                    stroke-linejoin="round"
+                                />
+                            </svg>
+                        </button>
+                        <div
+                            role="tablist"
+                            aria-label="Imágenes del producto"
+                            class="absolute bottom-3 left-1/2 z-10 flex -translate-x-1/2 gap-2"
+                        >
+                            {product.images.map((_, i) => (
+                                <button
+                                    type="button"
+                                    data-dot
+                                    data-index={i}
+                                    role="tab"
+                                    aria-selected={i === 0 ? "true" : "false"}
+                                    aria-label={`Ver imagen ${i + 1} de ${product.images.length}`}
+                                    class={`h-2.5 w-2.5 rounded-full transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary ${i === 0 ? "bg-primary" : "bg-primary/25"}`}
+                                />
+                            ))}
+                        </div>
                     </div>
                     <div class="w-full p-4 bg-white mt-auto">
                         <h2 class="bg-white text-xl font-black text-primary mb-2 text-left">
@@ -131,3 +272,61 @@ const products = [
         }
     </article>
 </section>
+
+<script>
+    function initSliders() {
+        document
+            .querySelectorAll<HTMLElement>("[data-slider]")
+            .forEach((slider) => {
+                if (slider.dataset.sliderInit) return;
+                slider.dataset.sliderInit = "true";
+
+                const track = slider.querySelector<HTMLElement>("[data-track]");
+                const dots = Array.from(
+                    slider.querySelectorAll<HTMLButtonElement>("[data-dot]"),
+                );
+                const prevBtn =
+                    slider.querySelector<HTMLButtonElement>("[data-prev]");
+                const nextBtn =
+                    slider.querySelector<HTMLButtonElement>("[data-next]");
+                const slideCount = dots.length;
+                let index = 0;
+
+                const activeClasses = ["bg-primary"];
+                const inactiveClasses = ["bg-primary/25"];
+
+                const render = () => {
+                    if (track) {
+                        track.style.transform = `translateX(-${index * 100}%)`;
+                    }
+                    dots.forEach((dot, i) => {
+                        dot.classList.remove(
+                            ...activeClasses,
+                            ...inactiveClasses,
+                        );
+                        dot.classList.add(
+                            ...(i === index ? activeClasses : inactiveClasses),
+                        );
+                        dot.setAttribute(
+                            "aria-selected",
+                            i === index ? "true" : "false",
+                        );
+                    });
+                };
+
+                const goTo = (next: number) => {
+                    index = (next + slideCount) % slideCount;
+                    render();
+                };
+
+                prevBtn?.addEventListener("click", () => goTo(index - 1));
+                nextBtn?.addEventListener("click", () => goTo(index + 1));
+                dots.forEach((dot, i) =>
+                    dot.addEventListener("click", () => goTo(i)),
+                );
+            });
+    }
+
+    initSliders();
+    document.addEventListener("astro:page-load", initSliders);
+</script>
