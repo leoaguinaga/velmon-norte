@@ -12,8 +12,6 @@ const products = [
         images: [VelaEspecialAlt, CajaEspecial],
         typeLabel: "Especial",
         cantidad: "10 unidades por paquete",
-        empaque: "15,3 cm x 10,1 cm",
-        velaSola: "14,3 cm",
         type: "especial",
         blobColor: "bg-purple-300/25",
     },
@@ -21,8 +19,6 @@ const products = [
         images: [VelaGrandeAlt, CajaGrande],
         typeLabel: "Grande",
         cantidad: "10 unidades por paquete",
-        empaque: "15 cm x 9 cm",
-        velaSola: "13,5 cm",
         type: "grande",
         blobColor: "bg-blue-300/25",
     },
@@ -30,8 +26,6 @@ const products = [
         images: [VelaMedianaAlt, CajaMediana],
         typeLabel: "Mediana",
         cantidad: "10 unidades por paquete",
-        empaque: "14 cm x 7,5 cm",
-        velaSola: "12 cm",
         type: "mediana",
         blobColor: "bg-red-300/25",
     },
@@ -136,13 +130,10 @@ const products = [
                     </div>
                     <div class="w-full p-4">
                         <ul>
-                            <strong>Cantidad:</strong> {product.cantidad}
+                            <strong>Presentación:</strong> Caja de 30 paquetes.
                         </ul>
                         <ul>
-                            <strong>Empaque:</strong> {product.empaque}
-                        </ul>
-                        <ul>
-                            <strong>Vela sola:</strong> {product.velaSola}
+                            <strong>Paquete:</strong> Contiene 10 velas.
                         </ul>
                         <ul class="mt-1 flex w-full justify-end">
                             <button
