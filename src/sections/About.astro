@@ -1,25 +1,25 @@
 ---
 import { Image } from "astro:assets";
 import About from "../assets/about.avif";
-import Feria1 from "../../public/about/feria-1.jpeg";
-import Feria2 from "../../public/about/feria-2.jpeg";
-import Feria3 from "../../public/about/feria-3.jpeg";
-import Feria4 from "../../public/about/feria-4.jpeg";
+import Feria1 from "../../public/about/feria-1.avif";
+import Feria2 from "../../public/about/feria-2.avif";
+import Feria3 from "../../public/about/feria-3.avif";
+import Feria4 from "../../public/about/feria-4.avif";
 
 const fairs = [
     {
         src: Feria1,
-        caption: "PARTICIPACIÓN MACRORRUEDA DE LAS AMÉRICAS COLOMBIA 2023",
+        caption:
+            "RECONOCIMIENTO DEL CONGRESO DE LA REPUBLICA DEL PERU, POR DESTACADA TARYECTORIA EMPRESARIAL 2025",
     },
-    { src: Feria2, caption: "PARTICIPACIÓN EXPOCOMER 2023" },
+    { src: Feria2, caption: "PREMIO A LA PERSEVERANCIA EMPRESARIAL 2022" },
     {
         src: Feria3,
-        caption:
-            "PARTICIPACIÓN EN LA MACRORRUEDA DE LAS AMÉRICAS COLOMBIA 2026",
+        caption: "PREMIACIÓN A EMPRESA PERSEVERANTE 2024",
     },
     {
         src: Feria4,
-        caption: "PARTICIPACIÓN DE EXPOCOMER-EXPOLOGPISTICA Y EXPOTECH 2026",
+        caption: "PARTICIPACION EXPOCOMER 2026",
     },
 ];
 ---
@@ -127,7 +127,7 @@ const fairs = [
                         data-animate-delay={index * 0.05}
                         class="flex flex-col gap-2 w-[200px] md:w-[400px] shrink-0 snap-start"
                     >
-                        <div class="aspect-4/5 w-full overflow-hidden border-t-3 border-primary">
+                        <div class="aspect-4/5 w-full overflow-hidden">
                             <Image
                                 src={fair.src}
                                 alt={fair.caption}
