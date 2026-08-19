@@ -18,8 +18,19 @@ const TIER_CONFIG: Record<Tier, { duration: number; ease: string; distance: numb
     grid: { duration: 0.42, ease: "grid-ease", distance: 10 },
 };
 
+// Exit animations run shorter/snappier than entrances so they don't feel
+// sluggish when the user is already scrolling away from the element.
+const EXIT_DURATION_RATIO = 0.65;
+
 CustomEase.create("hero-ease", "0.16, 1, 0.3, 1");
 CustomEase.create("grid-ease", "0.23, 1, 0.32, 1");
+CustomEase.create("hero-ease-out", "0.4, 0, 1, 1");
+CustomEase.create("grid-ease-out", "0.4, 0, 1, 1");
+
+const EXIT_EASE: Record<Tier, string> = {
+    hero: "hero-ease-out",
+    grid: "grid-ease-out",
+};
 
 function buildVariants(distance: number): Record<string, Variant> {
     return {
@@ -70,6 +81,8 @@ export function initScrollAnimations(root: ParentNode = document) {
             const variant = variants[el.dataset.animate ?? "fade-up"] ?? variants["fade-up"];
             const duration = Number(el.dataset.animateDuration ?? config.duration);
             const delay = Number(el.dataset.animateDelay ?? 0);
+            const exitDuration = duration * EXIT_DURATION_RATIO;
+            const exitEase = EXIT_EASE[tier];
 
             // Reduced motion: keep the opacity fade (it aids comprehension of
             // content appearing) but drop the transform-based movement.
@@ -85,10 +98,10 @@ export function initScrollAnimations(root: ParentNode = document) {
             ScrollTrigger.create({
                 trigger: el,
                 start: el.dataset.animateStart ?? "top 90%",
-                onEnter: () => gsap.to(el, { ...shown, duration, delay, ease: config.ease }),
-                onEnterBack: () => gsap.to(el, { ...shown, duration, delay, ease: config.ease }),
-                onLeave: () => gsap.set(el, hidden),
-                onLeaveBack: () => gsap.set(el, hidden),
+                onEnter: () => gsap.to(el, { ...shown, duration, delay, ease: config.ease, overwrite: true }),
+                onEnterBack: () => gsap.to(el, { ...shown, duration, delay, ease: config.ease, overwrite: true }),
+                onLeave: () => gsap.to(el, { ...hidden, duration: exitDuration, ease: exitEase, overwrite: true }),
+                onLeaveBack: () => gsap.to(el, { ...hidden, duration: exitDuration, ease: exitEase, overwrite: true }),
             });
         });
     };
