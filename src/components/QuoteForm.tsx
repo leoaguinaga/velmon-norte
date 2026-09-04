@@ -5,7 +5,7 @@ import {
     CANDLE_TYPE_STORAGE_KEY,
 } from "../lib/quoteRedirect";
 
-type CandleType = "grande" | "mediana" | "especial";
+type CandleType = "luz-de-cristo" | "grande" | "mediana" | "especial";
 
 type FormState = {
     name: string;
@@ -19,6 +19,7 @@ type FormState = {
 type FormErrors = Partial<Record<keyof Omit<FormState, "company">, string>>;
 
 const CANDLE_OPTIONS: { value: CandleType; label: string }[] = [
+    { value: "luz-de-cristo", label: "Velas Luz de Cristo" },
     { value: "grande", label: "Velas grandes" },
     { value: "mediana", label: "Velas medianas" },
     { value: "especial", label: "Velas especiales" },

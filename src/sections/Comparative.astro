@@ -3,6 +3,7 @@ import { Image } from "astro:assets";
 import EmpaqueMediano from "../../public/empaques/mediana.webp";
 import EmpaqueGrande from "../../public/empaques/grande.webp";
 import EmpaqueEspecial from "../../public/empaques/especial.webp";
+import EmpaqueLuzDeCristo from "../../public/empaques/luz-de-cristo.png";
 ---
 
 <section
@@ -13,6 +14,46 @@ import EmpaqueEspecial from "../../public/empaques/especial.webp";
         Empaques para cada necesidad
     </h1>
     <div class="flex h-full w-full flex-col gap-12 md:gap-16">
+        <div class="grid grid-cols-1 gap-6 md:grid-cols-2 md:gap-15">
+            <div
+                data-animate="fade-left"
+                data-animate-delay="0.06"
+                class="order-2 flex flex-col justify-center gap-2 text-center md:order-none md:text-left"
+            >
+                <h2 class="text-2xl font-bold md:text-3xl">
+                    Luz de Cristo, para acompañar tus momentos de fe
+                </h2>
+                <p class="text-lg">
+                    Una presentación de mayor tamaño, con la calidad y duración
+                    de Velas Montenegro, ideal para iglesias, procesiones,
+                    altares y celebraciones que necesitan una luz firme y
+                    constante.
+                </p>
+                <button
+                    data-cotizar="luz-de-cristo"
+                    class="mt-2 w-fit self-center rounded-sm bg-primary px-5 py-2 text-lg font-medium text-white transition-[background-color,transform] duration-150 ease-out hover:bg-primary/80 motion-safe:active:scale-[0.97] md:self-start"
+                    >Cotizar</button
+                >
+            </div>
+            <div
+                class="group order-1 relative flex items-center justify-center overflow-hidden rounded-sm bg-background p-8 text-cyan-400 md:order-none md:p-12"
+            >
+                <div
+                    data-rotate-on-view
+                    class="absolute -top-16 -left-16 z-0 h-[140%] w-2/3 rotate-12 rounded-[90px] bg-cyan-300/25"
+                >
+                </div>
+                <div
+                    class="absolute bottom-6 left-1/2 z-2 h-3 w-2/5 -translate-x-1/2 rounded-full bg-black/20 blur-md md:bottom-8 md:h-4"
+                >
+                </div>
+                <Image
+                    src={EmpaqueLuzDeCristo}
+                    class="relative z-3 w-full rounded-md transition-transform duration-300 group-hover:scale-[1.03]"
+                    alt="Empaque Luz de Cristo de Velas Montenegro"
+                />
+            </div>
+        </div>
         <div class="grid grid-cols-1 gap-6 md:grid-cols-2 md:gap-15">
             <div
                 class="group order-1 relative flex items-center justify-center overflow-hidden rounded-sm bg-background p-8 text-purple-300 md:order-none md:p-12"

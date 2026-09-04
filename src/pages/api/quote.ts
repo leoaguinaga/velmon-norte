@@ -6,6 +6,7 @@ import nodemailer from "nodemailer";
 export const prerender = false;
 
 const CANDLE_LABELS: Record<string, string> = {
+    "luz-de-cristo": "Velas Luz de Cristo",
     grande: "Velas grandes",
     mediana: "Velas medianas",
     especial: "Velas especiales",
