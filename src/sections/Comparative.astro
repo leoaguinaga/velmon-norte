@@ -1,285 +1,145 @@
 ---
 import { Image } from "astro:assets";
+import LeafDecor from "../components/LeafDecor.astro";
 import EmpaqueMediano from "../../public/empaques/mediana.webp";
 import EmpaqueGrande from "../../public/empaques/grande.webp";
 import EmpaqueEspecial from "../../public/empaques/especial.webp";
 import EmpaqueLuzDeCristo from "../../public/empaques/luz-de-cristo.png";
+
+// Cada fila describe una presentación. Antes cada fila era un bloque de
+// marcado copiado a mano (#11).
+const rows = [
+    {
+        id: "luz-de-cristo",
+        image: EmpaqueLuzDeCristo,
+        alt: "Empaque Luz de Cristo de Velas Montenegro",
+        title: "Luz de Cristo, para acompañar tus momentos de fe",
+        body: "Una presentación de mayor tamaño, con la calidad y duración de Velas Montenegro, ideal para iglesias, procesiones, altares y celebraciones que necesitan una luz firme y constante.",
+        textColor: "text-cyan-400",
+        blob: "bg-cyan-300/25",
+        imageFirstOnDesktop: false,
+        animateText: true,
+        ring: false,
+        badge: "",
+    },
+    {
+        id: "especial",
+        image: EmpaqueEspecial,
+        alt: "Vela especial de Velas Montenegro",
+        title: "La Especial, para ocasiones que lo merecen",
+        body: "Pensada para procesiones, velaciones y ceremonias especiales: mayor tamaño y mayor tiempo de combustión para acompañar los momentos más importantes sin apagarse antes de tiempo.",
+        textColor: "text-purple-300",
+        blob: "bg-purple-300/25",
+        imageFirstOnDesktop: true,
+        animateText: true,
+        ring: false,
+        badge: "",
+    },
+    {
+        id: "grande",
+        image: EmpaqueGrande,
+        alt: "Vela grande de Velas Montenegro",
+        title: "La Grande, para alumbrar espacios más amplios",
+        body: "La mejor opción cuando se necesita mayor volumen: iglesias, negocios y eventos que requieren varias velas encendidas por varias horas seguidas, sin perder calidad ni consistencia en la cera.",
+        textColor: "text-blue-300",
+        blob: "bg-blue-300/25",
+        imageFirstOnDesktop: false,
+        animateText: false,
+        ring: true,
+        badge: "Más elegida",
+    },
+    {
+        id: "mediana",
+        image: EmpaqueMediano,
+        alt: "Vela mediana de Velas Montenegro",
+        title: "La Mediana, el equilibrio perfecto para el día a día",
+        body: "A diferencia de la Especial, pensada para ocasiones puntuales, la Mediana ofrece una duración igual de confiable a un precio más accesible: ideal para el uso diario en el hogar, negocios y altares.",
+        textColor: "text-red-300",
+        blob: "bg-red-300/25",
+        imageFirstOnDesktop: true,
+        animateText: true,
+        ring: false,
+        badge: "",
+    },
+];
 ---
 
 <section
     id="presentaciones"
     class="w-full flex my-15 md:my-20 flex-col gap-10 max-w-7xl mx-auto px-4 scroll-my-20"
 >
-    <h1 class="text-2xl md:text-4xl font-black text-primary">
+    <!-- #4 Un solo h1 en la página (el del hero); aquí va h2 -->
+    <h2 class="text-[clamp(1.75rem,1.2rem+2vw,2.25rem)] font-black text-primary">
         Empaques para cada necesidad
-    </h1>
+    </h2>
     <div class="flex h-full w-full flex-col gap-12 md:gap-16">
-        <div class="grid grid-cols-1 gap-6 md:grid-cols-2 md:gap-15">
-            <div
-                data-animate="fade-left"
-                data-animate-delay="0.06"
-                class="order-2 flex flex-col justify-center gap-2 text-center md:order-none md:text-left"
-            >
-                <h2 class="text-2xl font-bold md:text-3xl">
-                    Luz de Cristo, para acompañar tus momentos de fe
-                </h2>
-                <p class="text-lg">
-                    Una presentación de mayor tamaño, con la calidad y duración
-                    de Velas Montenegro, ideal para iglesias, procesiones,
-                    altares y celebraciones que necesitan una luz firme y
-                    constante.
-                </p>
-                <button
-                    data-cotizar="luz-de-cristo"
-                    class="mt-2 w-fit self-center rounded-sm bg-primary px-5 py-2 text-lg font-medium text-white transition-[background-color,transform] duration-150 ease-out hover:bg-primary/80 motion-safe:active:scale-[0.97] md:self-start"
-                    >Cotizar</button
-                >
-            </div>
-            <div
-                class="group order-1 relative flex items-center justify-center overflow-hidden rounded-sm bg-background p-8 text-cyan-400 md:order-none md:p-12"
-            >
-                <div
-                    data-rotate-on-view
-                    class="absolute -top-16 -left-16 z-0 h-[140%] w-2/3 rotate-12 rounded-[90px] bg-cyan-300/25"
-                >
-                </div>
-                <div
-                    class="absolute bottom-6 left-1/2 z-2 h-3 w-2/5 -translate-x-1/2 rounded-full bg-black/20 blur-md md:bottom-8 md:h-4"
-                >
-                </div>
-                <Image
-                    src={EmpaqueLuzDeCristo}
-                    class="relative z-3 w-full rounded-md transition-transform duration-300 group-hover:scale-[1.03]"
-                    alt="Empaque Luz de Cristo de Velas Montenegro"
-                />
-            </div>
-        </div>
-        <div class="grid grid-cols-1 gap-6 md:grid-cols-2 md:gap-15">
-            <div
-                class="group order-1 relative flex items-center justify-center overflow-hidden rounded-sm bg-background p-8 text-purple-300 md:order-none md:p-12"
-            >
-                <div
-                    data-rotate-on-view
-                    class="absolute -top-16 -left-16 z-0 h-[140%] w-2/3 rotate-12 bg-purple-300/25 rounded-[90px]"
-                >
-                </div>
-                <svg
-                    viewBox="0 0 100 140"
-                    class="absolute top-3 left-3 z-1 h-16 w-12 -rotate-12 opacity-70 transition-transform duration-500 group-hover:-rotate-6 md:h-20 md:w-15"
-                    fill="none"
-                    stroke="currentColor"
-                    stroke-width="2.5"
-                    ><path
-                        d="M50 12 C32 36 22 60 28 82 C32 98 42 110 50 122 C58 110 68 98 72 82 C78 60 68 36 50 12 Z"
-                    ></path><path
-                        d="M50 55 C41 70 39 88 50 102 C61 88 59 70 50 55 Z"
-                        stroke-width="2"></path><circle
-                        cx="70"
-                        cy="25"
-                        r="4"
-                        fill="currentColor"></circle></svg
-                >
-                <svg
-                    viewBox="0 0 100 140"
-                    class="absolute bottom-3 right-3 z-1 h-16 w-12 rotate-[160deg] opacity-70 transition-transform duration-500 group-hover:rotate-[166deg] md:h-20 md:w-15"
-                    fill="none"
-                    stroke="currentColor"
-                    stroke-width="2.5"
-                    ><path
-                        d="M50 12 C32 36 22 60 28 82 C32 98 42 110 50 122 C58 110 68 98 72 82 C78 60 68 36 50 12 Z"
-                    ></path><path
-                        d="M50 55 C41 70 39 88 50 102 C61 88 59 70 50 55 Z"
-                        stroke-width="2"></path><circle
-                        cx="70"
-                        cy="25"
-                        r="4"
-                        fill="currentColor"></circle></svg
-                >
-                <div
-                    class="absolute bottom-6 left-1/2 z-2 h-3 w-2/5 -translate-x-1/2 rounded-full bg-black/20 blur-md md:bottom-8 md:h-4"
-                >
-                </div>
-                <Image
-                    src={EmpaqueEspecial}
-                    class="relative z-3 w-full rounded-md transition-transform duration-300 group-hover:scale-[1.03]"
-                    alt="Vela especial de Velas Montenegro"
-                />
-            </div>
-            <div
-                data-animate="fade-left"
-                data-animate-delay="0.06"
-                class="order-2 flex flex-col gap-2 justify-center text-center md:order-none md:text-left"
-            >
-                <h2 class="text-2xl md:text-3xl font-bold">
-                    La Especial, para ocasiones que lo merecen
-                </h2>
-                <p class="text-lg">
-                    Pensada para procesiones, velaciones y ceremonias
-                    especiales: mayor tamaño y mayor tiempo de combustión para
-                    acompañar los momentos más importantes sin apagarse antes de
-                    tiempo.
-                </p>
-                <button
-                    data-cotizar="especial"
-                    class="mt-2 w-fit self-center px-5 py-2 font-medium text-lg bg-primary text-white rounded-sm md:self-start transition-[background-color,transform] duration-150 ease-out hover:bg-primary/80 motion-safe:active:scale-[0.97]"
-                    >Cotizar</button
-                >
-            </div>
-        </div>
-        <div class="grid grid-cols-1 gap-6 md:grid-cols-2 md:gap-15">
-            <div
-                class="order-2 flex flex-col gap-2 justify-center text-center md:order-none md:text-left"
-            >
-                <div
-                    class="flex flex-col items-center gap-2 sm:flex-row sm:justify-center md:justify-start"
-                >
-                    <span
-                        class="order-1 shrink-0 rounded-full bg-primary px-2.5 py-1 text-xs font-bold uppercase tracking-wide text-white sm:order-2"
-                        >Más elegida</span
+        {
+            rows.map((row) => {
+                const imageBlock = (
+                    <div
+                        data-animate={row.ring ? "fade-left" : undefined}
+                        data-animate-delay={row.ring ? "0.06" : undefined}
+                        class={[
+                            "group order-1 relative flex items-center justify-center overflow-hidden rounded-sm bg-background p-8 md:order-none md:p-12",
+                            row.textColor,
+                            row.ring && "ring-2 ring-primary/25 transition-all duration-300 hover:ring-primary/50",
+                        ].filter(Boolean).join(" ")}
                     >
-                    <h2
-                        class="order-2 text-2xl md:text-3xl font-bold sm:order-1"
+                        {/* #9 El ángulo de reposo lo fija GSAP (rotateOnView) */}
+                        <div
+                            data-rotate-on-view
+                            class={`absolute -top-16 -left-16 z-0 h-[140%] w-2/3 rounded-[90px] ${row.blob}`}
+                        />
+                        <LeafDecor corner="top-left" />
+                        <LeafDecor corner="bottom-right" />
+                        <div class="absolute bottom-6 left-1/2 z-2 h-3 w-2/5 -translate-x-1/2 rounded-full bg-black/20 blur-md md:bottom-8 md:h-4" />
+                        <Image
+                            src={row.image}
+                            alt={row.alt}
+                            class="relative z-3 w-full rounded-md motion-safe:transition-transform motion-safe:duration-300 motion-safe:group-hover:scale-[1.03]"
+                        />
+                    </div>
+                );
+
+                const textBlock = (
+                    <div
+                        data-animate={row.animateText ? "fade-left" : undefined}
+                        data-animate-delay={row.animateText ? "0.06" : undefined}
+                        class="order-2 flex flex-col justify-center gap-2 text-center md:order-none md:text-left"
                     >
-                        La Grande, para alumbrar espacios más amplios
-                    </h2>
-                </div>
-                <p class="text-lg">
-                    La mejor opción cuando se necesita mayor volumen: iglesias,
-                    negocios y eventos que requieren varias velas encendidas por
-                    varias horas seguidas, sin perder calidad ni consistencia en
-                    la cera.
-                </p>
-                <button
-                    data-cotizar="grande"
-                    class="mt-2 w-fit self-center px-5 py-2 font-medium text-lg bg-primary text-white rounded-sm md:self-start transition-[background-color,transform] duration-150 ease-out hover:bg-primary/80 motion-safe:active:scale-[0.97]"
-                    >Cotizar</button
-                >
-            </div>
-            <div
-                data-animate="fade-left"
-                data-animate-delay="0.06"
-                class="group order-1 relative flex items-center justify-center overflow-hidden rounded-sm bg-background p-8 text-blue-300 ring-2 ring-primary/25 transition-all duration-300 hover:ring-primary/50 md:order-none md:p-12"
-            >
-                <div
-                    data-rotate-on-view
-                    class="absolute -top-16 -left-16 z-0 h-[140%] w-2/3 rotate-12 bg-blue-300/25 rounded-[90px]"
-                >
-                </div>
-                <svg
-                    viewBox="0 0 100 140"
-                    class="absolute top-3 left-3 z-1 h-16 w-12 -rotate-12 opacity-70 transition-transform duration-500 group-hover:-rotate-6 md:h-20 md:w-15"
-                    fill="none"
-                    stroke="currentColor"
-                    stroke-width="2.5"
-                    ><path
-                        d="M50 12 C32 36 22 60 28 82 C32 98 42 110 50 122 C58 110 68 98 72 82 C78 60 68 36 50 12 Z"
-                    ></path><path
-                        d="M50 55 C41 70 39 88 50 102 C61 88 59 70 50 55 Z"
-                        stroke-width="2"></path><circle
-                        cx="70"
-                        cy="25"
-                        r="4"
-                        fill="currentColor"></circle></svg
-                >
-                <svg
-                    viewBox="0 0 100 140"
-                    class="absolute bottom-3 right-3 z-1 h-16 w-12 rotate-[160deg] opacity-70 transition-transform duration-500 group-hover:rotate-[166deg] md:h-20 md:w-15"
-                    fill="none"
-                    stroke="currentColor"
-                    stroke-width="2.5"
-                    ><path
-                        d="M50 12 C32 36 22 60 28 82 C32 98 42 110 50 122 C58 110 68 98 72 82 C78 60 68 36 50 12 Z"
-                    ></path><path
-                        d="M50 55 C41 70 39 88 50 102 C61 88 59 70 50 55 Z"
-                        stroke-width="2"></path><circle
-                        cx="70"
-                        cy="25"
-                        r="4"
-                        fill="currentColor"></circle></svg
-                >
-                <div
-                    class="absolute bottom-6 left-1/2 z-2 h-3 w-2/5 -translate-x-1/2 rounded-full bg-black/20 blur-md md:bottom-8 md:h-4"
-                >
-                </div>
-                <Image
-                    src={EmpaqueGrande}
-                    class="relative z-3 w-full rounded-md transition-transform duration-300 group-hover:scale-[1.03]"
-                    alt="Vela grande de Velas Montenegro"
-                />
-            </div>
-        </div>
-        <div class="grid grid-cols-1 gap-6 md:grid-cols-2 md:gap-15">
-            <div
-                class="group order-1 relative flex items-center justify-center overflow-hidden rounded-sm bg-background p-8 text-red-300 md:order-none md:p-12"
-            >
-                <div
-                    data-rotate-on-view
-                    class="absolute -top-16 -left-16 z-0 h-[140%] w-2/3 rotate-12 bg-red-300/25 rounded-[90px]"
-                >
-                </div>
-                <svg
-                    viewBox="0 0 100 140"
-                    class="absolute top-3 left-3 z-1 h-16 w-12 -rotate-12 opacity-70 transition-transform duration-500 group-hover:-rotate-6 md:h-20 md:w-15"
-                    fill="none"
-                    stroke="currentColor"
-                    stroke-width="2.5"
-                    ><path
-                        d="M50 12 C32 36 22 60 28 82 C32 98 42 110 50 122 C58 110 68 98 72 82 C78 60 68 36 50 12 Z"
-                    ></path><path
-                        d="M50 55 C41 70 39 88 50 102 C61 88 59 70 50 55 Z"
-                        stroke-width="2"></path><circle
-                        cx="70"
-                        cy="25"
-                        r="4"
-                        fill="currentColor"></circle></svg
-                >
-                <svg
-                    viewBox="0 0 100 140"
-                    class="absolute bottom-3 right-3 z-1 h-16 w-12 rotate-[160deg] opacity-70 transition-transform duration-500 group-hover:rotate-[166deg] md:h-20 md:w-15"
-                    fill="none"
-                    stroke="currentColor"
-                    stroke-width="2.5"
-                    ><path
-                        d="M50 12 C32 36 22 60 28 82 C32 98 42 110 50 122 C58 110 68 98 72 82 C78 60 68 36 50 12 Z"
-                    ></path><path
-                        d="M50 55 C41 70 39 88 50 102 C61 88 59 70 50 55 Z"
-                        stroke-width="2"></path><circle
-                        cx="70"
-                        cy="25"
-                        r="4"
-                        fill="currentColor"></circle></svg
-                >
-                <div
-                    class="absolute bottom-6 left-1/2 z-2 h-3 w-2/5 -translate-x-1/2 rounded-full bg-black/20 blur-md md:bottom-8 md:h-4"
-                >
-                </div>
-                <Image
-                    src={EmpaqueMediano}
-                    class="relative z-3 w-full rounded-md transition-transform duration-300 group-hover:scale-[1.03]"
-                    alt="Vela mediana de Velas Montenegro"
-                />
-            </div>
-            <div
-                data-animate="fade-left"
-                data-animate-delay="0.06"
-                class="order-2 flex flex-col gap-2 justify-center text-center md:order-none md:text-left"
-            >
-                <h2 class="text-2xl md:text-3xl font-bold">
-                    La Mediana, el equilibrio perfecto para el día a día
-                </h2>
-                <p class="text-lg">
-                    A diferencia de la Especial, pensada para ocasiones
-                    puntuales, la Mediana ofrece una duración igual de confiable
-                    a un precio más accesible: ideal para el uso diario en el
-                    hogar, negocios y altares.
-                </p>
-                <button
-                    data-cotizar="mediana"
-                    class="mt-2 w-fit self-center px-5 py-2 font-medium text-lg bg-primary text-white rounded-sm md:self-start transition-[background-color,transform] duration-150 ease-out hover:bg-primary/80 motion-safe:active:scale-[0.97]"
-                    >Cotizar</button
-                >
-            </div>
-        </div>
+                        {row.badge && (
+                            <span class="order-1 w-fit self-center rounded-full bg-primary px-2.5 py-1 text-xs font-bold uppercase tracking-wide text-white md:self-start">
+                                {row.badge}
+                            </span>
+                        )}
+                        <h3 class="text-2xl font-bold md:text-3xl">{row.title}</h3>
+                        <p class="text-lg">{row.body}</p>
+                        <button
+                            data-cotizar={row.id}
+                            class="mt-2 w-fit self-center rounded-sm bg-primary px-5 py-2 text-lg font-medium text-white transition-[background-color,transform] duration-150 ease-out hover:bg-primary/80 motion-safe:active:scale-[0.97] md:self-start"
+                        >
+                            Cotizar
+                        </button>
+                    </div>
+                );
+
+                return (
+                    <div class="grid grid-cols-1 gap-6 md:grid-cols-2 md:gap-15">
+                        {row.imageFirstOnDesktop ? (
+                            <>
+                                {imageBlock}
+                                {textBlock}
+                            </>
+                        ) : (
+                            <>
+                                {textBlock}
+                                {imageBlock}
+                            </>
+                        )}
+                    </div>
+                );
+            })
+        }
     </div>
 </section>
 

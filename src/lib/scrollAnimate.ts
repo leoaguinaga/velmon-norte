@@ -78,7 +78,12 @@ export function initScrollAnimations(root: ParentNode = document) {
             const tier: Tier = el.dataset.animateTier === "grid" ? "grid" : "hero";
             const config = TIER_CONFIG[tier];
             const variants = VARIANTS_BY_TIER[tier];
-            const variant = variants[el.dataset.animate ?? "fade-up"] ?? variants["fade-up"];
+            const requested = el.dataset.animate ?? "fade-up";
+            // #5 Una variante desconocida ya no cae en silencio a fade-up.
+            if (!variants[requested]) {
+                console.warn(`[scrollAnimate] variante desconocida "${requested}", se usa fade-up`, el);
+            }
+            const variant = variants[requested] ?? variants["fade-up"];
             const duration = Number(el.dataset.animateDuration ?? config.duration);
             const delay = Number(el.dataset.animateDelay ?? 0);
             const exitDuration = duration * EXIT_DURATION_RATIO;
@@ -108,6 +113,8 @@ export function initScrollAnimations(root: ParentNode = document) {
 
     // Wait for images/fonts to settle so layout shifts don't cause
     // ScrollTrigger to compute positions before the layout has settled.
+    // Mientras tanto, html.js mantiene los elementos ocultos por CSS (#3),
+    // así que no hay un destello de contenido visible antes de la animación.
     if (document.readyState === "complete") {
         setup();
     } else {

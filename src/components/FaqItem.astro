@@ -52,7 +52,11 @@ const { question, answer, index = 0 } = Astro.props;
         let isClosing = false;
         let isExpanding = false;
 
+        // #2 Con reduced-motion se abre y cierra sin animar la altura.
+        const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
         summary.addEventListener("click", (event) => {
+            if (reduceMotion) return; // el <details> nativo abre/cierra sin animación
             event.preventDefault();
             el.style.overflow = "hidden";
 

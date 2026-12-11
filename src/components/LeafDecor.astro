@@ -1,0 +1,27 @@
+---
+// #11 Hoja decorativa reutilizable. Antes el mismo SVG se copiaba tres veces
+// en Comparative.astro con sus clases de rotación.
+interface Props {
+    corner: "top-left" | "bottom-right";
+}
+
+const { corner } = Astro.props;
+
+const position =
+    corner === "top-left"
+        ? "absolute top-3 left-3 z-1 h-16 w-12 -rotate-12 motion-safe:group-hover:-rotate-6 md:h-20 md:w-15"
+        : "absolute bottom-3 right-3 z-1 h-16 w-12 rotate-[160deg] motion-safe:group-hover:rotate-[166deg] md:h-20 md:w-15";
+---
+
+<svg
+    viewBox="0 0 100 140"
+    class:list={[position, "opacity-70 motion-safe:transition-transform motion-safe:duration-500"]}
+    fill="none"
+    stroke="currentColor"
+    stroke-width="2.5"
+    aria-hidden="true"
+>
+    <path d="M50 12 C32 36 22 60 28 82 C32 98 42 110 50 122 C58 110 68 98 72 82 C78 60 68 36 50 12 Z"></path>
+    <path d="M50 55 C41 70 39 88 50 102 C61 88 59 70 50 55 Z" stroke-width="2"></path>
+    <circle cx="70" cy="25" r="4" fill="currentColor"></circle>
+</svg>

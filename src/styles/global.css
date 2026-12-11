@@ -63,4 +63,42 @@ html {
     .animate-fade-up {
         animation: none;
     }
+}/*
+ * Estilos de las mejoras UI de la landing.
+ * Se cargan desde Layout.astro.
+ */
+
+/* #7 Tracking por tamaño: los títulos grandes se ajustan más */
+h1 {
+    letter-spacing: -0.03em;
+}
+
+h2 {
+    letter-spacing: -0.02em;
+}
+
+/*
+ * #3 Estado inicial oculto solo cuando hay JS. Sin JS el contenido se ve.
+ * scrollAnimate aplica el estado definitivo al cargar la página.
+ */
+html.js [data-animate] {
+    opacity: 0;
+}
+
+/* #6 Barra de navegación: material translúcido; sólido si el usuario reduce transparencia */
+@media (prefers-reduced-transparency: reduce) {
+    .site-nav {
+        background: #ffffff !important;
+        backdrop-filter: none !important;
+        -webkit-backdrop-filter: none !important;
+    }
+}
+
+/* #2 Reduced motion: sin desplazamientos de transform en transiciones de carrusel y menús */
+@media (prefers-reduced-motion: reduce) {
+    .site-nav-menu,
+    .site-nav-menu-panel,
+    .site-nav-burger span {
+        transition-duration: 0ms !important;
+    }
 }

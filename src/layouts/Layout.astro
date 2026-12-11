@@ -53,6 +53,9 @@ const organizationJsonLd = {
 		<title>{title}</title>
 		<meta name="description" content={description} />
 		<meta name="robots" content="index, follow" />
+		<!-- Marca JS activo antes del primer pintado: evita que el contenido
+		     aparezca y luego se oculte mientras carga la página (#3). -->
+		<script is:inline>document.documentElement.classList.add("js");</script>
 
 		<!-- Open Graph -->
 		<meta property="og:type" content="website" />

@@ -11,7 +11,7 @@ export default function Navbar() {
     const [open, setOpen] = useState(false)
 
     return (
-        <section className='flex flex-col w-full fixed top-0 bg-white z-50 shadow-sm'>
+        <section className='site-nav flex flex-col w-full fixed top-0 bg-white/75 backdrop-blur-xl z-50 border-b border-primary/10'>
             <header className='w-full max-w-7xl mx-auto py-2 flex justify-between items-center px-4'>
                 <img src="/velmon-norte.png" className='h-9 sm:h-11 object-contain' alt="Velas Montenegro" />
 
@@ -36,19 +36,19 @@ export default function Navbar() {
                     aria-expanded={open}
                     onClick={() => setOpen((prev) => !prev)}
                 >
-                    <span className={`block h-0.5 w-6 bg-primary transition-transform duration-200 ease-in-out ${open ? 'translate-y-2 rotate-45' : ''}`} />
-                    <span className={`block h-0.5 w-6 bg-primary transition-opacity duration-150 ${open ? 'opacity-0' : ''}`} />
-                    <span className={`block h-0.5 w-6 bg-primary transition-transform duration-200 ease-in-out ${open ? '-translate-y-2 -rotate-45' : ''}`} />
+                    <span className={`site-nav-burger block h-0.5 w-6 bg-primary motion-safe:transition-transform motion-safe:duration-200 motion-safe:ease-in-out ${open ? 'translate-y-2 rotate-45' : ''}`} />
+                    <span className={`site-nav-burger block h-0.5 w-6 bg-primary motion-safe:transition-opacity motion-safe:duration-150 ${open ? 'opacity-0' : ''}`} />
+                    <span className={`site-nav-burger block h-0.5 w-6 bg-primary motion-safe:transition-transform motion-safe:duration-200 motion-safe:ease-in-out ${open ? '-translate-y-2 -rotate-45' : ''}`} />
                 </button>
             </header>
 
             <div
-                className='md:hidden grid transition-[grid-template-rows] duration-300 ease-out'
+                className='site-nav-menu md:hidden grid motion-safe:transition-[grid-template-rows] motion-safe:duration-300 motion-safe:ease-out'
                 style={{ gridTemplateRows: open ? '1fr' : '0fr' }}
                 inert={!open}
             >
                 <nav
-                    className={`flex flex-col gap-1 overflow-hidden px-4 bg-white border-primary/10 font-medium min-h-0 transition-[padding,border-width] duration-300 ease-out ${
+                    className={`site-nav-menu-panel flex flex-col gap-1 overflow-hidden px-4 bg-white border-primary/10 font-medium min-h-0 motion-safe:transition-[padding,border-width] motion-safe:duration-300 motion-safe:ease-out ${
                         open ? 'py-3 border-t' : 'py-0 border-t-0'
                     }`}
                 >

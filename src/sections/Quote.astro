@@ -10,11 +10,12 @@ import QuoteImage from "../assets/quote.avif";
         <div
             class="flex flex-col gap-10 w-full md:max-w-2xl scroll-my-20 md:pl-0 md:p-10"
         >
-            <h1
-                class="text-2xl md:text-4xl font-black text-primary text-center md:text-left"
+            <!-- #4 h2 · #7 escala unificada -->
+            <h2
+                class="text-[clamp(1.75rem,1.2rem+2vw,2.25rem)] font-black text-primary text-center md:text-left"
             >
                 Solicita una cotización
-            </h1>
+            </h2>
             <div data-animate="fade-up" data-animate-delay="0.1">
                 <QuoteForm client:visible />
             </div>
