@@ -148,19 +148,10 @@ async function sendNotificationEmail({
     message,
 }: QuotePayload) {
     const candleLabel = CANDLE_LABELS[candleType] || candleType;
-    const to = cleanEnvValue(
-        import.meta.env.EMAIL_END_ADDRESS ||
-        import.meta.env.NOTIFY_EMAIL_TO ||
-        import.meta.env.EMAIL_USER ||
-        import.meta.env.SMTP_USER
-    );
+    const to = "gerencia@velasmontenegro.com";
 
     const fromName = cleanEnvValue(import.meta.env.EMAIL_FROM_NAME) || "AyM Corporación de Negocios";
-    const fromAddress = cleanEnvValue(
-        import.meta.env.EMAIL_FROM_ADDRESS ||
-        import.meta.env.EMAIL_USER ||
-        import.meta.env.SMTP_USER
-    );
+    const fromAddress = "no-reply@velasmontenegro.com";
 
     await getTransporter().sendMail({
         from: `"${fromName}" <${fromAddress}>`,
